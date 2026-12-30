@@ -1,0 +1,140 @@
+\documentclass[10pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\ifdefined\pdfglyphtounicode
+\IfFileExists{glyphtounicode-cmr.tex}{\input{glyphtounicode-cmr.tex}}{}
+\pdfgentounicode=1
+\fi
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,array,enumitem,longtable,calc}
+\usepackage{xspace}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=5pt}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\ri}{\operatorname{ri}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\co}{\preceq_{\mathrm{cx}}}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\SSM}{\mathcal S}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\NWZ}{Nutz, Wang and Zhang\xspace}
+\newcommand{\sectiontitle}[1]{\section{#1}}
+\newcommand{\AW}{\mathcal{AW}_1}
+\title{Completeness and a nontradable num\'eraire}
+\author{Zhouding Liu}
+\date{Preliminary Research Draft, December 31, 2026}
+\keywords{Market completeness, num\'eraire, equivalent local martingale measure, superreplication, maximal strategy}
+\begin{document}
+\begin{abstract}
+A market can be incomplete even though its prices expressed in a fixed nontradable num\'eraire admit exactly one equivalent local martingale measure. This answers a question of Herdegen and Schweizer. In a one-period market, normalizing the measure can supply one missing linear constraint. We characterize this case by a rank test and exhibit a continuous example with two Brownian risks and prices bounded away from zero and infinity.
+\end{abstract}
+\maketitle
+
+\section{A three-state market}
+Let $S$ be a nonnegative vector of semimartingale prices on $[0,T]$ with $\inf_{t\le T}\sum_i S^i_t>0$ a.s. A num\'eraire $D$ is a semimartingale with $\inf_{t\le T}D_t>0$ a.s. We take $D_0=1$ and trivial initial information. Trading is in $S$. A self-financing strategy $\vartheta$ has value
+\[
+ V_t=\vartheta_t\cdot S_t=V_0+\int_0^t\vartheta_s\cdot\dd S_s .
+\]
+It is undefaultable if $V\ge0$. Following \cite[Definitions 2.9 and 3.2]{HS}, we call it maximal among such strategies if there is no $g\ge0$ with $\Pp(g>0)>0$ for which, for every $\eps>0$, another such strategy has initial value at most $V_0+\eps$ and terminal value at least $V_T+g$. A payoff is attainable if a maximal strategy realizes it. Its superreplication price is the infimum of the initial values of undefaultable self-financing strategies dominating it at the payment date.
+
+When $D$ is tradable, uniqueness of an equivalent local martingale measure (ELMM) for $S/D$, together with existence, implies completeness \cite[Theorem 3.6]{HS}. Remark 3.7(1) there asks whether this conclusion extends to a single arbitrary $D$. Failure already at the terminal date suffices to answer the question.
+
+\begin{theorem}\label{t:three}
+There are three terminal states, two traded assets and a nontradable num\'eraire $D$ such that $S/D$ has a unique ELMM and a bounded nonnegative claim of superreplication price one is unattainable.
+\end{theorem}
+\begin{proof}
+Give all three states positive probability and reveal the state only at time $T$. Take $S^0=1$ and $S^1_t=2$, $D_t=1$ before $T$, with
+\[
+ S^1_T=(1,2,3),\qquad D_T=(1/2,2,1/2).
+\]
+Bounded local martingales are martingales, so an ELMM $q$ for $S/D$ must solve
+\[
+ q_1+q_2+q_3=1,\qquad
+ 2q_1+\tfrac12 q_2+2q_3=1,\qquad
+ 2q_1+q_2+6q_3=2 .
+\]
+Its unique solution is $(1/6,2/3,1/6)$. Predictability makes the holdings at the jump deterministic. Every terminal value in the original market is therefore
+$(a+b,a+2b,a+3b)$ with initial value $a+2b$. Neither $D_T$ nor the middle-state indicator $(0,1,0)$ is of this form. To dominate the latter requires $a+2b\ge1$, and one unit of cash suffices. The original market itself admits every probability $(p,1-2p,p)$ with $0<p<1/2$ as an ELMM.
+\end{proof}
+
+\section{The missing constraint}
+In a one-period market with $m$ states of positive probability, let $s\in\R^N$ and $A\in\R^{N\times m}$ give the prices before and at the terminal date, with one column per state. Let $D=1$ before $T$ and $D_T=d\in(0,\infty)^m$. Information arrives only at $T$.
+
+\begin{proposition}
+Suppose $S/D$ admits an ELMM. Its ELMM is unique precisely when
+\begin{equation}\label{eq:rank}
+ \operatorname{rank}\begin{pmatrix} A\\d^\top\end{pmatrix}=m .
+\end{equation}
+The original market is complete precisely when $\operatorname{rank} A=m$. Under \eqref{eq:rank} completeness is equivalent to tradability of $D$.
+\end{proposition}
+\begin{proof}
+Write $e_j=q_j/d_j$ for the state prices associated with an ELMM $q$. The equations are
+\[
+ Ae=s,\qquad d^\top e=1,\qquad e_j>0 .
+\]
+Any nonzero null vector of the augmented matrix permits a small perturbation in both directions about a strictly positive solution. This proves the uniqueness criterion.
+
+The terminal values of self-financing strategies are exactly the row space of $A$. A portfolio with payoff $f=A^\top\vartheta$ costs $e^\top f$. If $f\ge0$, the constant holdings $\vartheta$ give nonnegative wealth throughout and are maximal, since dominating $f+g$ for fixed $g\ge0$, $g\ne0$, costs at least $e^\top f+e^\top g>e^\top f$. Thus even arbitrarily small extra initial capital cannot fund a fixed improvement. Every nonnegative claim has finite superreplication price by taking enough units of the sum of the assets. Attainability of the state indicators now gives the rank condition for completeness, and the converse follows from the same pricing argument. Finally, if $d$ is in the row space then its replicating portfolio costs $e^\top d=1$ and realizes the whole path of $D$. Under \eqref{eq:rank} this happens exactly when $A$ has full column rank.
+\end{proof}
+
+\section{Continuous prices}
+\begin{theorem}
+The conclusion of Theorem \ref{t:three} concerning uniqueness and nonattainability also holds in the augmented natural filtration of a two-dimensional Brownian motion, with $S^0,S^1,D$ continuous, bounded and bounded away from zero.
+\end{theorem}
+\begin{proof}
+Take independent Brownian motions $W^1,W^2$, $T>0$, $0<\eps<1/2$ and
+\[
+ F(t,x)=\E[\tanh(x+\sqrt{T-t}\,Z)],\qquad Z\sim N(0,1).
+\]
+Set $M^1_t=2+\eps F(t,W^1_t)$ and $M^2_t=1+\eps F(t,W^2_t)$. These bounded martingales satisfy
+\[
+ \dd M^i_t=\alpha^i_t\dd W^i_t,\qquad
+ \alpha^i_t=\eps F_x(t,W^i_t)>0 ,
+\]
+by the heat equation and positivity of the derivative of $\tanh$. Let $S=(1,M^1)$ and $D=1/M^2$. All the asserted bounds hold and $D_0=1$. Each self-financing value in $S$ has zero covariation with $W^2$, whereas $\dd[D,W^2]_t=-\alpha^2_t(M^2_t)^{-2}\dd t$. Hence $D$ cannot be traded.
+
+The vector $S/D=(M^2,M^1M^2)$ is a bounded $\Pp$-martingale by orthogonality. For any ELMM $Q$ for this vector, let $L$ be its density process. Brownian representation gives $\dd L_t=\zeta^1_t\dd W^1_t+\zeta^2_t\dd W^2_t$ locally. Both discounted prices are bounded, so Bayes' formula makes $LM^2$ and $LM^1M^2$ martingales under $\Pp$. Their drift rates must vanish, giving
+\[
+ \zeta^2\alpha^2=0,\qquad
+ \zeta^1 M^2\alpha^1+\zeta^2 M^1\alpha^2=0
+ \quad \dd t\otimes\Pp\text{-a.e.}
+\]
+Thus $\zeta=0$ and $Q=\Pp$.
+
+Now let $f=\ind_{\{W^2_T>0\}}$. For each real $a$, the probability $Q^a$ with density $\exp(aW^2_T-a^2T/2)$ is an ELMM for $S$, since the first Brownian motion is unchanged. Any undefaultable self-financing value is a nonnegative local martingale under $Q^a$, hence a supermartingale. If $V_T\ge f$, then
+\[
+ V_0\ge \E_{Q^a} f=\Phi_{\rm N}(a\sqrt T)\longrightarrow1
+ \quad(a\to\infty),
+\]
+where $\Phi_{\rm N}$ is the standard normal distribution function. Cash attains this superreplication bound. If $V_T=f$, one unit of cash costs at most $V_0$ and improves the payoff by $1-f$ on a set of positive probability. Such a strategy cannot be maximal.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{HS} M. Herdegen and M. Schweizer, \emph{Semi-efficient valuations and put-call parity}, Mathematical Finance \textbf{28} (2018), 1061--1106. \href{https://doi.org/10.1111/mafi.12162}{doi:10.1111/mafi.12162}.
+\end{thebibliography}
+\end{document}
